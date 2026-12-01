@@ -21,17 +21,13 @@ namespace aoc2026
             }
             var grouped = list.GroupBy(c => c.ContainerID).Select(
                 g => new { ContainerID = g.Key, Count = g.Count() }).ToList();
-                
-            var descending = grouped.OrderByDescending(c => c.Count).ToList();
 
-            var firstThree = descending.Take(3).ToList();
+            var firstThree = grouped.OrderByDescending(c => c.Count).Take(3).ToList();
             var total = firstThree[0].ContainerID * firstThree[1].ContainerID * firstThree[2].ContainerID;
 
             Console.WriteLine("Total of all Containers highest count ( {0} ) \r\n", total);
             
-            var ascending = grouped.OrderBy(c => c.Count).ToList();
-
-            var lastThree = ascending.Take(3).ToList();
+            var lastThree = grouped.OrderBy(c => c.Count).Take(3).ToList();
             total = lastThree[0].ContainerID * lastThree[1].ContainerID * lastThree[2].ContainerID;
 
             Console.WriteLine("Total of all Containers lowest count ( {0} ) \r\n", total);
